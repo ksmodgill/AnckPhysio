@@ -21,7 +21,7 @@ export function MobileMenu() {
 
   return (
     <details ref={menuRef} className="relative lg:hidden">
-      <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-full border border-slate-200 bg-white text-slate-900 [&::-webkit-details-marker]:hidden">
+      <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-full border border-slate-200 bg-white text-[#0B1F4D] [&::-webkit-details-marker]:hidden">
         <span className="sr-only">Open mobile menu</span>
         <MenuIcon aria-hidden="true" weight="bold" className="h-5 w-5" />
       </summary>
@@ -32,7 +32,7 @@ export function MobileMenu() {
               key={item.href}
               href={item.href}
               onClick={closeMenu}
-              className="rounded-2xl px-4 py-3 text-sm font-semibold text-[#334155] transition hover:bg-[#ECFEFF] hover:text-[#0F766E]"
+              className="rounded-2xl px-4 py-3 text-sm font-semibold text-[#334155] transition hover:bg-[#FFF8E1] hover:text-[#0B1F4D]"
             >
               {item.label}
             </a>
@@ -43,7 +43,7 @@ export function MobileMenu() {
               target="_blank"
               rel="noreferrer"
               onClick={closeMenu}
-              className="group inline-flex min-h-11 items-center justify-center rounded-full bg-[#0F766E] px-5 text-sm font-semibold !text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#115E59] focus-visible:outline-[#0F766E] active:translate-y-0"
+              className="group inline-flex min-h-11 items-center justify-center rounded-full bg-[#14B8A6] px-5 text-sm font-semibold !text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#0B1F4D] focus-visible:outline-[#14B8A6] active:translate-y-0"
             >
               <WhatsAppIcon aria-hidden="true" weight="regular" className={`mr-2 h-6 w-6 ${ctaIconClass}`} />
               WhatsApp
@@ -51,7 +51,7 @@ export function MobileMenu() {
             <a
               href={clinic.primaryPhone.href}
               onClick={closeMenu}
-              className="group inline-flex min-h-11 items-center justify-center rounded-full border border-[#0F766E] bg-transparent px-5 text-sm font-semibold text-[#0F766E] transition duration-200 hover:-translate-y-0.5 hover:bg-[#ECFEFF] active:translate-y-0"
+              className="group inline-flex min-h-11 items-center justify-center rounded-full border border-[#14B8A6] bg-transparent px-5 text-sm font-semibold text-[#14B8A6] transition duration-200 hover:-translate-y-0.5 hover:bg-[#ECFEFF] active:translate-y-0"
             >
               <PhoneIcon aria-hidden="true" weight="regular" className={`mr-2 h-6 w-6 ${ctaIconClass}`} />
               Call Now
@@ -61,7 +61,7 @@ export function MobileMenu() {
               target="_blank"
               rel="noreferrer"
               onClick={closeMenu}
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#0F766E] bg-transparent px-5 text-sm font-semibold text-[#0F766E] transition hover:-translate-y-0.5 hover:bg-[#ECFEFF] active:translate-y-0"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#14B8A6] bg-transparent px-5 text-sm font-semibold text-[#14B8A6] transition hover:-translate-y-0.5 hover:bg-[#ECFEFF] active:translate-y-0"
             >
               <LocationIcon aria-hidden="true" weight="regular" className={`mr-2 h-6 w-6 ${ctaIconClass}`} />
               Directions

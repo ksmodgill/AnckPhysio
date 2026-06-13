@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   keywords: [
     clinic.name,
-    "Dr. Akshata",
+    "Dr. Akshatha Nagarajappa PT",
     "physiotherapy clinic Bangalore North",
     "rehabilitation clinic Bangalore",
     "home visit physiotherapy",
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0F766E"
+  themeColor: "#0B1F4D"
 };
 
 const addressSchema = {
@@ -120,7 +120,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: clinic.name,
   url: siteUrl,
-  logo: `${siteUrl}/icon.svg`,
+  logo: `${siteUrl}/anck-logo.png`,
   email: clinic.email.display,
   telephone: clinic.primaryPhone.display,
   address: addressSchema,

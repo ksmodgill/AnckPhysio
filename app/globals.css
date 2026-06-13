@@ -3,11 +3,11 @@
 :root {
   --background: #f8fafc;
   --foreground: #334155;
-  --primary: #0f766e;
+  --primary: #0b1f4d;
   --secondary: #14b8a6;
-  --accent: #f59e0b;
-  --dark: #0f172a;
-  --light-accent: #ecfeff;
+  --accent: #d4af37;
+  --dark: #0b1f4d;
+  --light-accent: #fff8e1;
   --cta: #14b8a6;
 }
 
@@ -22,8 +22,8 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(circle at top left, rgba(20, 184, 166, 0.1), transparent 34rem),
-    radial-gradient(circle at top right, rgba(245, 158, 11, 0.08), transparent 28rem),
+    radial-gradient(circle at top left, rgba(212, 175, 55, 0.12), transparent 34rem),
+    radial-gradient(circle at top right, rgba(20, 184, 166, 0.08), transparent 28rem),
     linear-gradient(180deg, #ffffff 0%, var(--background) 42%, #ffffff 100%);
   color: var(--foreground);
   font-family: var(--font-plus-jakarta), Poppins, system-ui, sans-serif;
@@ -45,8 +45,8 @@ textarea {
 }
 
 ::selection {
-  background: rgba(20, 184, 166, 0.24);
-  color: #0f172a;
+  background: rgba(212, 175, 55, 0.28);
+  color: #0b1f4d;
 }
 
 :focus-visible {

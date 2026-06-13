@@ -2,7 +2,7 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.anckphys
 
 export const clinic = {
   name: "ANCK Physio Clinic and Rehab",
-  doctor: "Dr. Akshata",
+  doctor: "Dr. Akshatha Nagarajappa (PT)",
   experience: "3+ Years Experience",
   established: "17 June 2026",
   primaryPhone: {
@@ -51,9 +51,31 @@ export const navItems = [
 export const images = {
   hero:
     "https://images.pexels.com/photos/6111616/pexels-photo-6111616.jpeg?auto=compress&cs=tinysrgb&w=1600",
-  doctor:
-    "https://images.pexels.com/photos/5214958/pexels-photo-5214958.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  doctor: "/profile.png"
 };
+
+export const specialOffers = [
+  {
+    title: "FREE Consultation",
+    description: "Book your appointment and receive a complimentary physiotherapy consultation.",
+    badge: "Limited Time",
+    details: [
+      "Available for new patient appointment bookings",
+      "Discuss your pain, movement concern and next step before starting care",
+      "Book your appointment today to claim this benefit"
+    ]
+  },
+  {
+    title: "1 FREE Session On All Packages",
+    description: "Enroll in any rehabilitation package and receive one additional session at no extra cost.",
+    badge: "Most Popular",
+    details: [
+      "Applies when you enroll in any physiotherapy package",
+      "Your bonus session is added after package confirmation",
+      "Limited-time introductory benefit for package patients"
+    ]
+  }
+];
 
 export const trustIndicators = [
   "We Start With What Hurts",
@@ -106,49 +128,12 @@ export const services = [
     conditions: ["Back Pain", "Neck Pain", "Knee Pain", "Shoulder Pain", "Sciatica", "Arthritis"]
   },
   {
-    title: "Recover After Bone Or Joint Injuries",
-    image:
-      "https://images.pexels.com/photos/7659564/pexels-photo-7659564.jpeg?auto=compress&cs=tinysrgb&w=1000",
-    description:
-      "For fractures, ligament injuries, joint replacement recovery and frozen shoulder. Care focuses on safer movement and gradual strength.",
-    conditions: [
-      "Post Fracture Recovery",
-      "Joint Replacement Recovery",
-      "Ligament Injuries",
-      "Frozen Shoulder"
-    ]
-  },
-  {
     title: "Return To Sport And Exercise Safely",
     image:
       "https://images.pexels.com/photos/6111608/pexels-photo-6111608.jpeg?auto=compress&cs=tinysrgb&w=1000",
     description:
       "For active patients recovering from sprains, muscle tears or overuse pain. The aim is to return without rushing the body.",
     conditions: ["Sprains", "Muscle Tears", "Tennis Elbow", "Return to Sport Training"]
-  },
-  {
-    title: "Improve Balance And Coordination",
-    image:
-      "https://images.pexels.com/photos/7088530/pexels-photo-7088530.jpeg?auto=compress&cs=tinysrgb&w=1000",
-    description:
-      "For people managing weakness, balance changes or movement control after neurological conditions. Sessions focus on safer daily function.",
-    conditions: ["Stroke Rehabilitation", "Parkinson's", "Paralysis", "Balance & Coordination Training"]
-  },
-  {
-    title: "Support A Child’s Movement And Posture",
-    image:
-      "https://images.pexels.com/photos/8460371/pexels-photo-8460371.jpeg?auto=compress&cs=tinysrgb&w=1000",
-    description:
-      "For children who need help with posture, flat feet, clubfoot care or movement milestones. Sessions are gentle and practical for families.",
-    conditions: ["Developmental Delays", "Posture Correction", "Flat Feet", "Clubfoot"]
-  },
-  {
-    title: "Stay Active And Steady With Age",
-    image:
-      "https://images.pexels.com/photos/7551677/pexels-photo-7551677.jpeg?auto=compress&cs=tinysrgb&w=1000",
-    description:
-      "For older adults who want to walk better, reduce stiffness, improve balance and lower the risk of falls.",
-    conditions: ["Mobility Training", "Osteoporosis", "Joint Stiffness", "Fall Prevention"]
   },
   {
     title: "Rebuild Movement After Surgery",
@@ -169,7 +154,44 @@ export const services = [
       "https://images.pexels.com/photos/4506111/pexels-photo-4506111.jpeg?auto=compress&cs=tinysrgb&w=1000",
     description:
       "For neck stiffness, back strain and screen-time discomfort. Care includes movement checks, posture habits and exercises that fit workdays.",
-    conditions: ["Desk Job Pain", "Text Neck Syndrome", "Scoliosis Correction"]
+    conditions: ["Desk Job Pain", "Text Neck Syndrome", "Posture Correction", "Scoliosis Correction"]
+  },
+  {
+    title: "Stay Active And Steady With Age",
+    image:
+      "https://images.pexels.com/photos/7551677/pexels-photo-7551677.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    description:
+      "For older adults who want to walk better, reduce stiffness, improve balance and lower the risk of falls.",
+    conditions: ["Mobility Training", "Osteoporosis", "Joint Stiffness", "Fall Prevention"]
+  },
+  {
+    title: "Hands-On Care For Stiff Joints",
+    image:
+      "https://images.pexels.com/photos/6111616/pexels-photo-6111616.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    description:
+      "Manual therapy may help reduce stiffness, ease guarded movement and prepare the body for guided exercise.",
+    conditions: ["Manual Therapy", "Joint Stiffness", "Muscle Tightness", "Movement Restriction"]
+  },
+  {
+    title: "Recover After Bone Or Joint Injuries",
+    image:
+      "https://images.pexels.com/photos/7659564/pexels-photo-7659564.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    description:
+      "For fractures, ligament injuries, joint replacement recovery and frozen shoulder. Care focuses on safer movement and gradual strength.",
+    conditions: [
+      "Post Fracture Recovery",
+      "Joint Replacement Recovery",
+      "Ligament Injuries",
+      "Frozen Shoulder"
+    ]
+  },
+  {
+    title: "Support A Child’s Movement And Posture",
+    image:
+      "https://images.pexels.com/photos/8460371/pexels-photo-8460371.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    description:
+      "For children who need help with posture, flat feet, clubfoot care or movement milestones. Sessions are gentle and practical for families.",
+    conditions: ["Developmental Delays", "Posture Correction", "Flat Feet", "Clubfoot"]
   }
 ];
 
@@ -205,16 +227,22 @@ export const whyChooseUs = [
 export const recoveryStories = [
   {
     title: "Knee Pain Recovery",
+    image:
+      "https://images.pexels.com/photos/7551677/pexels-photo-7551677.jpeg?auto=compress&cs=tinysrgb&w=900",
     timeline: ["Find what makes walking or stairs painful", "Build strength around the knee and hip", "Practice movement needed for daily routines"],
     result: "The aim is to make walking, stairs and standing feel more manageable."
   },
   {
     title: "Frozen Shoulder Recovery",
+    image:
+      "https://images.pexels.com/photos/6111616/pexels-photo-6111616.jpeg?auto=compress&cs=tinysrgb&w=900",
     timeline: ["Check which shoulder movements are limited", "Work on stiffness without forcing pain", "Build confidence with reaching and dressing tasks"],
     result: "The aim is to help the shoulder move better during everyday work."
   },
   {
     title: "Post Surgery Rehabilitation",
+    image:
+      "https://images.pexels.com/photos/6111619/pexels-photo-6111619.jpeg?auto=compress&cs=tinysrgb&w=900",
     timeline: ["Understand the surgeon's precautions", "Restore safe movement and basic strength", "Return to household, work and walking routines"],
     result: "The aim is steady recovery without skipping important steps."
   }
@@ -286,7 +314,7 @@ export const faqs = [
   {
     question: "How long does recovery usually take?",
     answer:
-      "Recovery depends on the condition, how long symptoms have been present, your strength, daily routine and how regularly you practise the exercises. After an assessment, Dr. Akshata can explain what progress may look like and how often visits may be useful."
+      "Recovery depends on the condition, how long symptoms have been present, your strength, daily routine and how regularly you practise the exercises. After an assessment, Dr. Akshatha Nagarajappa (PT) can explain what progress may look like and how often visits may be useful."
   },
   {
     question: "Can physiotherapy help with long-term pain?",
@@ -325,4 +353,4 @@ export const faqs = [
   }
 ];
 
-export const localSeoContent = `ANCK Physio Clinic and Rehab is a physiotherapy clinic in Andrahalli for people dealing with pain, stiffness, injury recovery or difficulty with daily movement. Dr. Akshata works with patients who need pain management, sports injury rehabilitation, post-surgical rehabilitation, posture correction, pediatric physiotherapy, elderly mobility care and home physiotherapy. Patients from Andrahalli, Vishwaneedam, Herohalli, Sunkadakatte, Peenya, Nagarbhavi and Magadi Road can visit the clinic for assessment, exercise guidance and practical recovery advice. If you are looking for a physiotherapist in Bangalore who explains the problem clearly and helps you understand what to do at home, the clinic offers calm, focused physiotherapy care without confusing medical language. Home visits are also available when travel is difficult after surgery, during elderly care or while recovering at home.`;
+export const localSeoContent = `ANCK Physio Clinic and Rehab is a physiotherapy clinic in Andrahalli for people dealing with pain, stiffness, injury recovery or difficulty with daily movement. Dr. Akshatha Nagarajappa (PT) works with patients who need pain management, sports injury rehabilitation, post-surgical rehabilitation, posture correction, pediatric physiotherapy, elderly mobility care and home physiotherapy. Patients from Andrahalli, Vishwaneedam, Herohalli, Sunkadakatte, Peenya, Nagarbhavi and Magadi Road can visit the clinic for assessment, exercise guidance and practical recovery advice. If you are looking for a physiotherapist in Bangalore who explains the problem clearly and helps you understand what to do at home, the clinic offers calm, focused physiotherapy care without confusing medical language. Home visits are also available when travel is difficult after surgery, during elderly care or while recovering at home.`;

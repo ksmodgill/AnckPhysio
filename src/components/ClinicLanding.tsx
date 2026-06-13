@@ -9,6 +9,8 @@ import {
   CheckCircleIcon as Check,
   ClockIcon as Clock,
   FirstAidKitIcon,
+  ConfettiIcon,
+  GiftIcon,
   HandHeartIcon,
   HeartbeatIcon,
   HouseLineIcon,
@@ -41,6 +43,7 @@ import {
   recoveryOutcomes,
   recoveryStories,
   services,
+  specialOffers,
   testimonials,
   treatmentModalities,
   trustIndicators,
@@ -113,6 +116,7 @@ const outcomeIcons = [
   PersonSimpleTaiChiIcon
 ];
 const heroTrustIcons = [HeartbeatIcon, ListChecksIcon, HouseLineIcon, UserFocusIcon];
+const offerIcons = [GiftIcon, ConfettiIcon];
 const ctaIconClass = "shrink-0 transition duration-200 ease-out group-hover:scale-110";
 
 function whatsappWithMessage(message: string) {
@@ -137,8 +141,8 @@ function SectionHeading({
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
     >
-      <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.22em] text-[#0F766E]">{eyebrow}</p>
-      <h2 className="text-2xl font-bold leading-[1.2] tracking-[-0.03em] text-[#0F172A] sm:text-[1.75rem] lg:text-[2rem]">
+      <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.22em] text-[#8A6A12]">{eyebrow}</p>
+      <h2 className="text-2xl font-bold leading-[1.2] tracking-[-0.03em] text-[#0B1F4D] sm:text-[1.75rem] lg:text-[2rem]">
         {title}
       </h2>
       <p className="mt-4 text-[14px] leading-[1.7] text-[#334155] sm:text-[15px]">{description}</p>
@@ -163,7 +167,7 @@ function PrimaryLink({
       onClick={onClick}
       target={target}
       rel={target ? "noreferrer" : undefined}
-      className="group inline-flex min-h-11 items-center justify-center rounded-full bg-[#0F766E] px-5 text-sm font-semibold !text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#115E59] focus-visible:outline-[#0F766E] active:translate-y-0"
+      className="group inline-flex min-h-11 items-center justify-center rounded-full bg-[#14B8A6] px-5 text-sm font-semibold !text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#0B1F4D] focus-visible:outline-[#14B8A6] active:translate-y-0"
     >
       {children}
     </a>
@@ -187,7 +191,7 @@ function SecondaryLink({
       onClick={onClick}
       target={target}
       rel={target ? "noreferrer" : undefined}
-      className="group inline-flex min-h-11 items-center justify-center rounded-full border border-[#0F766E] bg-transparent px-5 text-sm font-semibold text-[#0F766E] transition duration-200 hover:-translate-y-0.5 hover:bg-[#ECFEFF] active:translate-y-0"
+      className="group inline-flex min-h-11 items-center justify-center rounded-full border border-[#14B8A6] bg-transparent px-5 text-sm font-semibold text-[#14B8A6] transition duration-200 hover:-translate-y-0.5 hover:bg-[#ECFEFF] active:translate-y-0"
     >
       {children}
     </a>
@@ -208,7 +212,7 @@ function OutlineLink({
       href={href}
       target={target}
       rel={target ? "noreferrer" : undefined}
-      className="group inline-flex min-h-11 items-center justify-center rounded-full border border-[#0F766E] bg-transparent px-5 text-sm font-semibold text-[#0F766E] transition duration-200 hover:-translate-y-0.5 hover:bg-[#ECFEFF] active:translate-y-0"
+      className="group inline-flex min-h-11 items-center justify-center rounded-full border border-[#14B8A6] bg-transparent px-5 text-sm font-semibold text-[#14B8A6] transition duration-200 hover:-translate-y-0.5 hover:bg-[#ECFEFF] active:translate-y-0"
     >
       {children}
     </a>
@@ -240,13 +244,14 @@ function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/60 bg-white/85 shadow-[0_14px_45px_rgba(15,23,42,0.08)] backdrop-blur-xl">
       <nav className="section-shell flex min-h-20 items-center justify-between" aria-label="Primary navigation">
-        <a href="#home" className="group flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#0F766E] text-white shadow-lg shadow-teal-700/20">
-            <ActivityIcon aria-hidden="true" weight="bold" className="h-6 w-6" />
-          </span>
-          <span className="max-w-[12rem] text-sm font-bold leading-tight tracking-[-0.02em] text-[#0F172A] sm:max-w-none">
-            {clinic.name}
-          </span>
+        <a href="#home" className="group flex items-center">
+          <Image
+            src="/anck-logo.png"
+            alt={`${clinic.name} logo`}
+            width={220}
+            height={90}
+            className="h-[70px] w-auto object-contain"
+          />
         </a>
 
         <div className="hidden items-center gap-1 lg:flex">
@@ -254,7 +259,7 @@ function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-full px-4 py-2 text-[13px] font-semibold text-[#334155] transition hover:bg-[#ECFEFF] hover:text-[#0F766E]"
+              className="rounded-full px-4 py-2 text-[13px] font-semibold text-[#334155] transition hover:bg-[#ECFEFF] hover:text-[#14B8A6]"
             >
               {item.label}
             </a>
@@ -282,7 +287,7 @@ function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#ECFEFF_0%,#FFFFFF_40%,#F8FAFC_100%)] pt-24 sm:pt-32"
+      className="relative overflow-hidden bg-[linear-gradient(135deg,#FFF8E1_0%,#FFFFFF_42%,#F8FAFC_100%)] pt-24 sm:pt-32"
     >
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#F8FAFC]" />
       <div className="section-shell relative pb-14 pt-4 sm:pb-20 sm:pt-8 lg:pb-24">
@@ -294,11 +299,11 @@ function HeroSection() {
             transition={{ duration: 0.65, ease: "easeOut" }}
             className="max-w-3xl"
           >
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#14B8A6]/25 bg-white/90 px-4 py-2 text-[13px] font-semibold text-[#0F766E] shadow-[0_12px_35px_rgba(15,118,110,0.1)] sm:mb-6">
-              <UserFocusIcon aria-hidden="true" weight="bold" className="h-4 w-4" />
-              {clinic.name} · Care by {clinic.doctor}
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/30 bg-white/90 px-4 py-2 text-[13px] font-semibold text-[#0B1F4D] shadow-[0_12px_35px_rgba(11,31,77,0.08)] sm:mb-6">
+              <UserFocusIcon aria-hidden="true" weight="bold" className="h-4 w-4 text-[#8A6A12]" />
+              {clinic.doctor}
             </div>
-            <h1 className="max-w-3xl text-[1.6rem] font-extrabold leading-[1.14] tracking-[-0.04em] text-[#0F172A] sm:text-[2rem] lg:text-4xl">
+            <h1 className="max-w-3xl text-[1.6rem] font-extrabold leading-[1.14] tracking-[-0.04em] text-[#0B1F4D] sm:text-[2rem] lg:text-4xl">
               Move Better. Feel Stronger.
               <br />
               Live With Less Pain.
@@ -313,22 +318,33 @@ function HeroSection() {
                 return (
                 <div
                   key={item}
-                  className="flex items-center gap-2 rounded-2xl border border-[#14B8A6]/15 bg-white p-3 shadow-[0_14px_40px_rgba(15,23,42,0.06)] sm:gap-3 sm:p-4"
+                  className="flex items-center gap-2 rounded-2xl border border-[#D4AF37]/20 bg-white p-3 shadow-[0_14px_40px_rgba(11,31,77,0.06)] sm:gap-3 sm:p-4"
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[#14B8A6]/20 bg-[#ECFEFF] text-[#0F766E] shadow-sm">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[#D4AF37]/25 bg-[#FFF8E1] text-[#8A6A12] shadow-sm">
                     <Icon aria-hidden="true" weight="bold" className="h-5 w-5" />
                   </span>
-                  <span className="text-[13px] font-bold leading-[1.3] text-[#0F172A] sm:text-sm">{item}</span>
+                  <span className="text-[13px] font-bold leading-[1.3] text-[#0B1F4D] sm:text-sm">{item}</span>
                 </div>
                 );
               })}
+            </div>
+            <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[#D4AF37]/30 bg-[#FFF8E1] p-4 text-[#0B1F4D] shadow-[0_16px_45px_rgba(11,31,77,0.06)]">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-[#8A6A12] ring-1 ring-[#D4AF37]/25">
+                <GiftIcon aria-hidden="true" weight="bold" className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-sm font-bold leading-[1.35] text-[#0B1F4D]">Free Consultation Available</p>
+                <p className="mt-1 text-[13px] font-semibold leading-[1.55] text-[#6B5210]">
+                  Book your appointment and discuss your recovery concern before starting care.
+                </p>
+              </div>
             </div>
             <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex min-h-11 items-center justify-center rounded-full bg-[#0F766E] px-6 text-sm font-bold !text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#115E59] active:translate-y-0"
+                className="group inline-flex min-h-11 items-center justify-center rounded-full bg-[#14B8A6] px-6 text-sm font-bold !text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#0B1F4D] active:translate-y-0"
               >
                 <MessageCircle aria-hidden="true" weight="regular" className={`mr-2 h-6 w-6 ${ctaIconClass}`} />
                 Speak On WhatsApp
@@ -347,7 +363,7 @@ function HeroSection() {
             animate="visible"
             transition={{ duration: 0.75, ease: "easeOut", delay: 0.1 }}
           >
-            <div className="absolute -inset-8 rounded-[3rem] bg-[radial-gradient(circle,rgba(45,212,191,0.15)_0%,transparent_70%)]" />
+            <div className="absolute -inset-8 rounded-[3rem] bg-[radial-gradient(circle,rgba(212,175,55,0.16)_0%,transparent_70%)]" />
             <div className="absolute -inset-3 rounded-[2.5rem] bg-white/70 blur-2xl" />
             <div className="relative overflow-hidden rounded-[2.25rem] border border-white bg-white p-3 shadow-[0_32px_100px_rgba(15,23,42,0.2)]">
               <Image
@@ -360,14 +376,84 @@ function HeroSection() {
                 className="h-[25rem] w-full rounded-[1.75rem] object-cover shadow-[0_18px_50px_rgba(15,23,42,0.12)] sm:h-[31rem]"
               />
               <div className="absolute bottom-6 left-6 right-6 rounded-3xl border border-white/70 bg-white/92 p-5 shadow-2xl shadow-slate-950/10 backdrop-blur-xl">
-                <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#0F766E]">Recovery-focused care</p>
-                <p className="mt-2 text-[15px] font-semibold text-[#0F172A]">
+                <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#8A6A12]">Recovery-focused care</p>
+                <p className="mt-2 text-[15px] font-semibold text-[#0B1F4D]">
                   Care that connects pain relief, movement practice and everyday function.
                 </p>
               </div>
             </div>
           </m.div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function OffersSection() {
+  return (
+    <section className="relative overflow-hidden border-t border-[#D4AF37]/25 bg-[linear-gradient(135deg,#FFF8E1_0%,#FFFFFF_52%,#F8FAFC_100%)] py-14 sm:py-16 lg:py-20">
+      <div className="pointer-events-none absolute left-0 top-0 h-48 w-48 rounded-full bg-[#D4AF37]/10 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 right-0 h-56 w-56 rounded-full bg-[#0B1F4D]/8 blur-3xl" />
+      <div className="section-shell relative">
+        <m.div
+          className="mx-auto mb-8 max-w-3xl text-center sm:mb-10"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+        >
+          <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.22em] text-[#8A6A12]">New Patient Benefits</p>
+          <h2 className="text-2xl font-bold leading-[1.2] tracking-[-0.03em] text-[#0B1F4D] sm:text-[1.75rem] lg:text-[2rem]">
+            Special Offers For New Patients
+          </h2>
+          <p className="mt-4 text-[14px] leading-[1.7] text-[#334155] sm:text-[15px]">
+            Begin your recovery journey with exclusive introductory benefits.
+          </p>
+        </m.div>
+        <div className="grid gap-5 md:grid-cols-2">
+          {specialOffers.map((offer, index) => {
+            const Icon = offerIcons[index] || GiftIcon;
+            return (
+              <m.article
+                key={offer.title}
+                className="group relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/92 p-6 shadow-[0_22px_70px_rgba(15,23,42,0.08)] backdrop-blur"
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.05 }}
+              >
+                <div className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#0B1F4D,#D4AF37)]" />
+                <div className="flex items-start gap-4">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[#D4AF37]/25 bg-[#FFF8E1] text-[#8A6A12]">
+                    <Icon aria-hidden="true" weight="bold" className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="mb-3 inline-flex rounded-full border border-[#D4AF37]/20 bg-[#D4AF37]/10 px-3 py-1 text-xs font-bold text-[#6B5210]">
+                      {offer.badge}
+                    </div>
+                    <h3 className="text-xl font-bold leading-[1.25] tracking-[-0.03em] text-[#0B1F4D] sm:text-[1.375rem]">
+                      {offer.title}
+                    </h3>
+                    <p className="mt-3 text-[14px] leading-[1.7] text-[#334155] sm:text-[15px]">{offer.description}</p>
+                    <ul className="mt-5 space-y-2.5">
+                      {offer.details.map((detail) => (
+                        <li key={detail} className="flex items-start gap-2.5 text-[13px] font-semibold leading-[1.55] text-[#334155] sm:text-sm">
+                          <Check aria-hidden="true" weight="bold" className="mt-0.5 h-4 w-4 shrink-0 text-[#8A6A12]" />
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </m.article>
+            );
+          })}
+        </div>
+        <p className="mx-auto mt-6 max-w-2xl rounded-2xl border border-[#D4AF37]/15 bg-white/70 px-4 py-3 text-center text-[13px] font-semibold leading-[1.55] text-[#6B5210]">
+          Offer availability can be confirmed while booking your appointment.
+        </p>
       </div>
     </section>
   );
@@ -388,17 +474,17 @@ function OutcomesSection() {
             return (
               <m.article
                 key={outcome.title}
-                className="group rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#14B8A6]/45 hover:shadow-[0_20px_55px_rgba(15,23,42,0.08)]"
+                className="group rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#D4AF37]/45 hover:shadow-[0_20px_55px_rgba(15,23,42,0.08)]"
                 variants={fadeUp}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.04 }}
               >
-                <div className="mb-4 grid h-11 w-11 place-items-center rounded-2xl border border-[#14B8A6]/20 bg-[#ECFEFF] text-[#0F766E] shadow-sm transition group-hover:bg-[#0F766E] group-hover:text-white">
+                <div className="mb-4 grid h-11 w-11 place-items-center rounded-2xl border border-[#D4AF37]/25 bg-[#FFF8E1] text-[#8A6A12] shadow-sm transition group-hover:bg-[#0B1F4D] group-hover:text-white">
                   <Icon aria-hidden="true" weight="bold" className="h-5 w-5" />
                 </div>
-                <h3 className="text-xl font-bold leading-[1.25] tracking-[-0.025em] text-[#0F172A] sm:text-[1.375rem] lg:text-2xl">
+                <h3 className="text-xl font-bold leading-[1.25] tracking-[-0.025em] text-[#0B1F4D] sm:text-[1.375rem] lg:text-2xl">
                   {outcome.title}
                 </h3>
                 <p className="mt-3 text-[14px] leading-[1.7] text-[#334155] sm:text-[15px]">{outcome.description}</p>
@@ -423,7 +509,7 @@ function TrustSection() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
         >
-          <h2 className="text-2xl font-bold leading-[1.2] tracking-[-0.03em] text-[#0F172A] sm:text-[1.75rem] lg:text-[2rem]">
+          <h2 className="text-2xl font-bold leading-[1.2] tracking-[-0.03em] text-[#0B1F4D] sm:text-[1.75rem] lg:text-[2rem]">
             How We Support Your Recovery
           </h2>
           <p className="mt-4 text-[14px] leading-[1.7] text-[#334155] sm:text-[15px]">
@@ -440,11 +526,11 @@ function TrustSection() {
           transition={{ duration: 0.55, ease: "easeOut" }}
         >
           {trustIndicators.map((item) => (
-            <div key={item} className="rounded-[1.5rem] bg-slate-50 p-6 transition hover:bg-teal-50/70">
-              <span className="mb-4 grid h-11 w-11 place-items-center rounded-2xl border border-[#14B8A6]/20 bg-[#ECFEFF] text-[#0F766E] shadow-sm">
+            <div key={item} className="rounded-[1.5rem] bg-slate-50 p-6 transition hover:bg-[#FFF8E1]/80">
+              <span className="mb-4 grid h-11 w-11 place-items-center rounded-2xl border border-[#D4AF37]/25 bg-[#FFF8E1] text-[#8A6A12] shadow-sm">
                 <HandHeartIcon aria-hidden="true" weight="bold" className="h-5 w-5" />
               </span>
-              <h3 className="text-xl font-bold leading-[1.25] tracking-[-0.02em] text-[#0F172A] lg:text-2xl">{item}</h3>
+              <h3 className="text-xl font-bold leading-[1.25] tracking-[-0.02em] text-[#0B1F4D] lg:text-2xl">{item}</h3>
               <p className="mt-3 text-[14px] leading-[1.7] text-[#334155] sm:text-[15px]">
                 Practical guidance for pain relief, movement practice and daily activity progress.
               </p>
@@ -462,7 +548,7 @@ function AboutSection() {
       <UserFocusIcon
         aria-hidden="true"
         weight="bold"
-        className="pointer-events-none absolute left-4 top-20 h-40 w-40 text-[#0F766E] opacity-[0.03] sm:left-8 sm:h-52 sm:w-52"
+        className="pointer-events-none absolute left-4 top-20 h-40 w-40 text-[#D4AF37] opacity-[0.06] sm:left-8 sm:h-52 sm:w-52"
       />
       <div className="section-shell grid items-center gap-8 lg:grid-cols-[0.88fr_1.12fr]">
         <m.div
@@ -473,13 +559,13 @@ function AboutSection() {
           transition={{ duration: 0.55, ease: "easeOut" }}
           className="relative"
         >
-          <div className="absolute -inset-4 rounded-[2.5rem] bg-teal-100/45 blur-2xl" />
+          <div className="absolute -inset-4 rounded-[2.5rem] bg-[#FFF8E1]/70 blur-2xl" />
           <div className="relative overflow-hidden rounded-[2rem] border border-white bg-white p-2.5 shadow-[0_24px_70px_rgba(15,23,42,0.1)]">
             <Image
               src={images.doctor}
-              alt="Professional female physiotherapist in a healthcare environment"
-              width={1200}
-              height={1400}
+              alt={`${clinic.doctor}, consultant physiotherapist`}
+              width={400}
+              height={500}
               sizes="(min-width: 1024px) 42vw, 100vw"
               className="h-auto w-full rounded-[1.5rem]"
             />
@@ -493,11 +579,11 @@ function AboutSection() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55, ease: "easeOut", delay: 0.06 }}
         >
-          <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.22em] text-[#0F766E]">About Doctor</p>
-          <h2 className="text-2xl font-bold leading-[1.2] tracking-[-0.03em] text-[#0F172A] sm:text-[1.75rem] lg:text-[2rem]">
+          <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.22em] text-[#8A6A12]">About Doctor</p>
+          <h2 className="text-2xl font-bold leading-[1.2] tracking-[-0.03em] text-[#0B1F4D] sm:text-[1.75rem] lg:text-[2rem]">
             Meet {clinic.doctor}
           </h2>
-          <p className="mt-3 text-base font-semibold leading-[1.35] tracking-[-0.025em] text-[#0F766E] sm:text-lg">
+          <p className="mt-3 text-base font-semibold leading-[1.35] tracking-[-0.025em] text-[#0B1F4D] sm:text-lg">
             Care that starts with listening, clear explanation and movement you can practise safely.
           </p>
           <div className="mt-4 space-y-3 text-[14px] leading-[1.65] text-[#334155] sm:text-[15px]">
@@ -518,18 +604,18 @@ function AboutSection() {
               "Progress reviewed as movement changes"
             ].map((item) => (
               <div key={item} className="flex items-start gap-2.5 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200">
-                <Check aria-hidden="true" weight="bold" className="mt-1 h-4 w-4 shrink-0 text-[#0F766E]" />
+                <Check aria-hidden="true" weight="bold" className="mt-1 h-4 w-4 shrink-0 text-[#8A6A12]" />
                 <span className="text-[13px] font-medium leading-[1.55] text-[#334155] sm:text-sm">{item}</span>
               </div>
             ))}
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <div className="flex min-h-24 flex-col justify-center rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xl font-bold tracking-[-0.04em] text-[#0F766E]">{clinic.experience}</p>
+              <p className="text-xl font-bold tracking-[-0.04em] text-[#8A6A12]">{clinic.experience}</p>
               <p className="mt-1 text-[13px] font-semibold text-[#334155]">Physiotherapy Experience</p>
             </div>
             <div className="flex min-h-24 flex-col justify-center rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xl font-bold tracking-[-0.04em] text-[#0F766E]">Establishment Date</p>
+              <p className="text-xl font-bold tracking-[-0.04em] text-[#8A6A12]">Establishment Date</p>
               <p className="mt-1 text-[13px] font-semibold text-[#334155]">{clinic.established}</p>
             </div>
           </div>
@@ -576,13 +662,13 @@ function ServicesSection() {
                     sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 to-transparent" />
-                  <span className="absolute bottom-4 left-4 grid h-11 w-11 place-items-center rounded-2xl border border-[#14B8A6]/20 bg-[#ECFEFF] text-[#0F766E] shadow-lg">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F4D]/45 to-transparent" />
+                  <span className="absolute bottom-4 left-4 grid h-11 w-11 place-items-center rounded-2xl border border-[#D4AF37]/25 bg-[#FFF8E1] text-[#8A6A12] shadow-lg">
                     <Icon aria-hidden="true" weight="bold" className="h-5 w-5" />
                   </span>
                 </div>
                 <div className="p-5">
-                  <h3 className="text-xl font-bold leading-[1.25] tracking-[-0.03em] text-[#0F172A] sm:text-[1.375rem] lg:text-2xl">
+                  <h3 className="text-xl font-bold leading-[1.25] tracking-[-0.03em] text-[#0B1F4D] sm:text-[1.375rem] lg:text-2xl">
                     {service.title}
                   </h3>
                   <p className="mt-2.5 text-[14px] leading-[1.7] text-[#334155] sm:text-[15px]">{service.description}</p>
@@ -637,17 +723,17 @@ function TreatmentsSection() {
             return (
               <m.article
                 key={treatment.title}
-                className="rounded-[1.75rem] border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-teal-200 hover:shadow-xl hover:shadow-teal-900/5"
+                className="rounded-[1.75rem] border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-[#D4AF37]/40 hover:shadow-xl hover:shadow-slate-900/5"
                 variants={fadeUp}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.05 }}
               >
-                <div className="grid h-11 w-11 place-items-center rounded-2xl border border-[#14B8A6]/20 bg-[#ECFEFF] text-[#0F766E] shadow-sm">
+                <div className="grid h-11 w-11 place-items-center rounded-2xl border border-[#D4AF37]/25 bg-[#FFF8E1] text-[#8A6A12] shadow-sm">
                   <Icon aria-hidden="true" weight="bold" className="h-5 w-5" />
                 </div>
-                <h3 className="mt-5 text-xl font-bold leading-[1.25] tracking-[-0.03em] text-[#0F172A] sm:text-[1.375rem] lg:text-2xl">
+                <h3 className="mt-5 text-xl font-bold leading-[1.25] tracking-[-0.03em] text-[#0B1F4D] sm:text-[1.375rem] lg:text-2xl">
                   {treatment.title}
                 </h3>
                 <ul className="mt-5 space-y-3">
@@ -678,7 +764,7 @@ function TreatmentsSection() {
 
 function WhyChooseUsSection() {
   return (
-    <section id="why-choose-us" className="defer-section relative overflow-hidden border-t border-white/10 bg-[#0F172A] py-14 text-white sm:py-[6.25rem] lg:py-[7.5rem]">
+    <section id="why-choose-us" className="defer-section relative overflow-hidden border-t border-white/10 bg-[#0B1F4D] py-14 text-white sm:py-[6.25rem] lg:py-[7.5rem]">
       <StrategyIcon
         aria-hidden="true"
         weight="bold"
@@ -745,17 +831,28 @@ function RecoveryStoriesSection() {
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.05 }}
             >
-              <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0F172A] text-sm font-semibold text-white">
-                0{index + 1}
+              <div className="relative mb-5 h-48 overflow-hidden rounded-[1.5rem] bg-[#FFF8E1]">
+                <Image
+                  src={story.image}
+                  alt={`${story.title} physiotherapy recovery support`}
+                  width={900}
+                  height={600}
+                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F4D]/45 to-transparent" />
+                <span className="absolute bottom-3 left-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white text-sm font-bold text-[#8A6A12]">
+                  0{index + 1}
+                </span>
               </div>
-              <h3 className="text-xl font-bold leading-[1.25] tracking-[-0.03em] text-[#0F172A] sm:text-[1.375rem] lg:text-2xl">
+              <h3 className="text-xl font-bold leading-[1.25] tracking-[-0.03em] text-[#0B1F4D] sm:text-[1.375rem] lg:text-2xl">
                 {story.title}
               </h3>
               <div className="mt-6 space-y-4">
                 {story.timeline.map((step, stepIndex) => (
                   <div key={step} className="relative flex gap-4">
                     <div className="flex flex-col items-center">
-                      <span className="grid h-8 w-8 place-items-center rounded-full bg-[#ECFEFF] text-sm font-semibold text-[#0F766E] ring-1 ring-[#14B8A6]/20">
+                      <span className="grid h-8 w-8 place-items-center rounded-full bg-[#FFF8E1] text-sm font-semibold text-[#8A6A12] ring-1 ring-[#D4AF37]/25">
                         {stepIndex + 1}
                       </span>
                       {stepIndex < story.timeline.length - 1 ? <span className="h-full w-px bg-slate-200" /> : null}
@@ -764,7 +861,7 @@ function RecoveryStoriesSection() {
                   </div>
                 ))}
               </div>
-              <p className="mt-2 rounded-2xl bg-[#F59E0B]/10 p-4 text-[14px] font-semibold leading-[1.7] text-[#92400E] sm:text-[15px]">
+              <p className="mt-2 rounded-2xl bg-[#D4AF37]/10 p-4 text-[14px] font-semibold leading-[1.7] text-[#6B5210] sm:text-[15px]">
                 {story.result}
               </p>
             </m.article>
@@ -799,24 +896,24 @@ function TestimonialsSection() {
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-[#0F172A] text-sm font-semibold text-white">
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-[#0B1F4D] text-sm font-semibold text-white">
                     {testimonial.initials}
                   </span>
                   <div>
-                    <h3 className="text-sm font-bold leading-[1.3] text-[#0F172A]">
+                    <h3 className="text-sm font-bold leading-[1.3] text-[#0B1F4D]">
                       {testimonial.category}
                     </h3>
                   </div>
                 </div>
               </div>
-              <div className="mt-6 flex items-center gap-1.5 text-[#F59E0B]">
+              <div className="mt-6 flex items-center gap-1.5 text-[#D4AF37]">
                 <span className="sr-only">5-star rating</span>
                 {Array.from({ length: 5 }).map((_, starIndex) => (
                   <Star key={starIndex} aria-hidden="true" weight="fill" className="h-5 w-5 fill-current" />
                 ))}
               </div>
               <p className="mt-5 text-[15px] font-medium leading-[1.7] text-[#334155]">“{testimonial.review}”</p>
-              <p className="mt-5 rounded-2xl bg-[#ECFEFF] p-4 text-[14px] font-semibold leading-[1.7] text-[#0F766E] sm:text-[15px]">
+              <p className="mt-5 rounded-2xl bg-[#FFF8E1] p-4 text-[14px] font-semibold leading-[1.7] text-[#6B5210] sm:text-[15px]">
                 {testimonial.result}
               </p>
             </m.article>
@@ -844,11 +941,11 @@ function FaqSection() {
               className="group rounded-[1.5rem] border border-slate-200 bg-white shadow-sm"
               open={index === 0}
             >
-              <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-left text-lg font-bold leading-[1.3] tracking-[-0.02em] text-[#0F172A] sm:px-7 sm:text-xl [&::-webkit-details-marker]:hidden">
+              <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-left text-lg font-bold leading-[1.3] tracking-[-0.02em] text-[#0B1F4D] sm:px-7 sm:text-xl [&::-webkit-details-marker]:hidden">
                 {faq.question}
                 <ChevronDown
                   aria-hidden="true"
-                  className="h-5 w-5 shrink-0 text-[#0F766E] transition-transform group-open:rotate-180"
+                  className="h-5 w-5 shrink-0 text-[#14B8A6] transition-transform group-open:rotate-180"
                 />
               </summary>
               <p className="px-5 pb-6 text-[15px] leading-[1.7] text-[#334155] sm:px-7">{faq.answer}</p>
@@ -873,17 +970,17 @@ function AreasServedSection() {
           {areasServed.slice(0, 6).map((area, index) => (
             <m.article
               key={area}
-              className="group rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#14B8A6]/40 hover:bg-[#ECFEFF]"
+              className="group rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#D4AF37]/45 hover:bg-[#FFF8E1]"
               variants={fadeUp}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.45, ease: "easeOut", delay: index * 0.03 }}
             >
-              <div className="mb-4 grid h-11 w-11 place-items-center rounded-2xl border border-[#14B8A6]/20 bg-[#ECFEFF] text-[#0F766E] shadow-sm">
+              <div className="mb-4 grid h-11 w-11 place-items-center rounded-2xl border border-[#D4AF37]/25 bg-[#FFF8E1] text-[#8A6A12] shadow-sm">
                 <MapPin aria-hidden="true" weight="bold" className="h-5 w-5" />
               </div>
-              <h3 className="text-lg font-bold leading-[1.25] tracking-[-0.02em] text-[#0F172A] sm:text-xl">{area}</h3>
+              <h3 className="text-lg font-bold leading-[1.25] tracking-[-0.02em] text-[#0B1F4D] sm:text-xl">{area}</h3>
               <p className="mt-3 text-[14px] leading-[1.7] text-[#334155] sm:text-[15px]">
                 Physiotherapy guidance for pain management, rehabilitation, and movement recovery near {area}.
               </p>
@@ -906,14 +1003,14 @@ function ContactSection() {
         />
         <div className="grid gap-6 lg:grid-cols-[0.92fr_1.08fr]">
           <m.div
-            className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-[#0F172A] p-6 text-white shadow-[0_24px_80px_rgba(15,23,42,0.18)] sm:p-8"
+            className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-[#0B1F4D] p-6 text-white shadow-[0_24px_80px_rgba(15,23,42,0.18)] sm:p-8"
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
-            <div className="absolute right-8 top-8 h-36 w-36 rounded-full bg-[#0F766E]/10 blur-2xl" />
+            <div className="absolute right-8 top-8 h-36 w-36 rounded-full bg-[#D4AF37]/10 blur-2xl" />
             <HouseLineIcon
               aria-hidden="true"
               weight="bold"
@@ -978,10 +1075,10 @@ function ContactSection() {
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
-                <span className="mb-4 grid h-11 w-11 place-items-center rounded-2xl border border-[#14B8A6]/20 bg-[#ECFEFF] text-[#0F766E] shadow-sm">
+                <span className="mb-4 grid h-11 w-11 place-items-center rounded-2xl border border-[#D4AF37]/25 bg-[#FFF8E1] text-[#8A6A12] shadow-sm">
                   <MapPin aria-hidden="true" weight="bold" className="h-5 w-5" />
                 </span>
-                <h3 className="text-lg font-bold text-[#0F172A] sm:text-xl">Clinic Address</h3>
+                <h3 className="text-lg font-bold text-[#0B1F4D] sm:text-xl">Clinic Address</h3>
                 <address className="mt-3 not-italic text-[14px] leading-[1.7] text-[#334155] sm:text-[15px]">
                   {clinic.addressLines.map((line) => (
                     <span key={line} className="block">
@@ -991,25 +1088,25 @@ function ContactSection() {
                 </address>
               </div>
               <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
-                <span className="mb-4 grid h-11 w-11 place-items-center rounded-2xl border border-[#14B8A6]/20 bg-[#ECFEFF] text-[#0F766E] shadow-sm">
+                <span className="mb-4 grid h-11 w-11 place-items-center rounded-2xl border border-[#D4AF37]/25 bg-[#FFF8E1] text-[#8A6A12] shadow-sm">
                   <Clock aria-hidden="true" weight="bold" className="h-5 w-5" />
                 </span>
-                <h3 className="text-lg font-bold text-[#0F172A] sm:text-xl">Clinic Timings</h3>
+                <h3 className="text-lg font-bold text-[#0B1F4D] sm:text-xl">Clinic Timings</h3>
                 <p className="mt-3 text-[14px] leading-[1.7] text-[#334155] sm:text-[15px]">Morning: {clinic.timings.morning}</p>
                 <p className="text-[14px] leading-[1.7] text-[#334155] sm:text-[15px]">Evening: {clinic.timings.evening}</p>
               </div>
               <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm sm:col-span-2">
-                <span className="mb-4 grid h-11 w-11 place-items-center rounded-2xl border border-[#14B8A6]/20 bg-[#ECFEFF] text-[#0F766E] shadow-sm">
+                <span className="mb-4 grid h-11 w-11 place-items-center rounded-2xl border border-[#D4AF37]/25 bg-[#FFF8E1] text-[#8A6A12] shadow-sm">
                   <Phone aria-hidden="true" weight="regular" className="h-5 w-5" />
                 </span>
-                <h3 className="text-lg font-bold text-[#0F172A] sm:text-xl">Contact Numbers</h3>
-                <a href={clinic.primaryPhone.href} className="mt-3 block text-[14px] leading-[1.7] text-[#334155] hover:text-[#0F766E] sm:text-[15px]">
+                <h3 className="text-lg font-bold text-[#0B1F4D] sm:text-xl">Contact Numbers</h3>
+                <a href={clinic.primaryPhone.href} className="mt-3 block text-[14px] leading-[1.7] text-[#334155] hover:text-[#14B8A6] sm:text-[15px]">
                   {clinic.primaryPhone.label}: {clinic.primaryPhone.display}
                 </a>
-                <a href={clinic.secondaryPhone.href} className="block text-[14px] leading-[1.7] text-[#334155] hover:text-[#0F766E] sm:text-[15px]">
+                <a href={clinic.secondaryPhone.href} className="block text-[14px] leading-[1.7] text-[#334155] hover:text-[#14B8A6] sm:text-[15px]">
                   {clinic.secondaryPhone.label}: {clinic.secondaryPhone.display}
                 </a>
-                <a href={clinic.email.href} className="mt-2 block text-[14px] leading-[1.7] text-[#334155] hover:text-[#0F766E] sm:text-[15px]">
+                <a href={clinic.email.href} className="mt-2 block text-[14px] leading-[1.7] text-[#334155] hover:text-[#14B8A6] sm:text-[15px]">
                   {clinic.email.display}
                 </a>
               </div>
@@ -1018,7 +1115,7 @@ function ContactSection() {
             <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-100 shadow-sm">
               <div className="flex flex-col gap-3 border-b border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h3 className="text-lg font-bold tracking-[-0.03em] text-[#0F172A] sm:text-xl">Clinic Location</h3>
+                  <h3 className="text-lg font-bold tracking-[-0.03em] text-[#0B1F4D] sm:text-xl">Clinic Location</h3>
                   <p className="mt-2 text-[14px] text-[#334155] sm:text-[15px]">Get directions to {clinic.name}.</p>
                 </div>
                 <SecondaryLink href={directionsUrl} target="_blank">
@@ -1056,7 +1153,7 @@ function SintyzCredit({ className = "" }: { className?: string }) {
 
 function Footer() {
   return (
-    <footer className="bg-[#0F172A] pb-40 pt-6 text-white sm:pb-32 sm:pt-8">
+    <footer className="bg-[#0B1F4D] pb-40 pt-6 text-white sm:pb-32 sm:pt-8">
       <div className="section-shell">
         <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] px-5 py-5">
           <div className="flex flex-col items-center gap-4 text-center md:flex-row md:justify-between md:text-left">
@@ -1081,25 +1178,25 @@ function FloatingActions() {
         href="https://www.sintyz.com"
         target="_blank"
         rel="noreferrer"
-        className="fixed bottom-6 left-6 z-40 hidden min-h-11 items-center gap-2 rounded-full border border-[#0F766E] bg-white/95 px-5 text-sm font-semibold text-[#0F172A] backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-[#ECFEFF] hover:text-[#0F766E] lg:inline-flex"
+        className="fixed bottom-6 left-6 z-40 hidden min-h-11 items-center gap-2 rounded-full border border-[#14B8A6] bg-white/95 px-5 text-sm font-semibold text-[#0B1F4D] backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-[#ECFEFF] hover:text-[#14B8A6] lg:inline-flex"
       >
         🚀 Website by Sintyz
       </a>
       <div className="fixed bottom-6 left-1/2 z-40 hidden w-[min(92vw,43rem)] -translate-x-1/2 items-center justify-between gap-4 rounded-full border border-white/70 bg-white/82 px-5 py-3 shadow-[0_22px_70px_rgba(15,23,42,0.18)] backdrop-blur-2xl md:flex">
-        <p className="text-sm font-semibold text-[#0F172A]">Need Physiotherapy Guidance?</p>
+        <p className="text-sm font-semibold text-[#0B1F4D]">Need Physiotherapy Guidance?</p>
         <div className="flex items-center gap-3">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0F766E] px-5 text-sm font-semibold !text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#115E59] active:translate-y-0"
+            className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#14B8A6] px-5 text-sm font-semibold !text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#0B1F4D] active:translate-y-0"
           >
             <MessageCircle aria-hidden="true" weight="regular" className={`h-6 w-6 ${ctaIconClass}`} />
             WhatsApp
           </a>
           <a
             href={clinic.primaryPhone.href}
-            className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-[#0F766E] bg-transparent px-5 text-sm font-semibold text-[#0F766E] transition duration-200 hover:-translate-y-0.5 hover:bg-[#ECFEFF]"
+            className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-[#14B8A6] bg-transparent px-5 text-sm font-semibold text-[#14B8A6] transition duration-200 hover:-translate-y-0.5 hover:bg-[#ECFEFF]"
           >
             <Phone aria-hidden="true" weight="regular" className={`h-6 w-6 ${ctaIconClass}`} />
             Call Now
@@ -1113,20 +1210,20 @@ function FloatingActions() {
 function MobileStickyBar() {
   return (
     <div className="fixed inset-x-4 bottom-4 z-50 rounded-[1.4rem] border border-white/70 bg-white/94 p-2 shadow-[0_18px_50px_rgba(15,23,42,0.18)] backdrop-blur-xl sm:hidden">
-      <p className="mb-2 text-center text-xs font-semibold text-[#0F172A]">Need Physiotherapy Guidance?</p>
+      <p className="mb-2 text-center text-xs font-semibold text-[#0B1F4D]">Need Physiotherapy Guidance?</p>
       <div className="grid grid-cols-2 gap-2">
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noreferrer"
-          className="group flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[#0F766E] px-2 text-sm font-semibold !text-white transition duration-200 active:scale-[0.99]"
+          className="group flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[#14B8A6] px-2 text-sm font-semibold !text-white transition duration-200 active:scale-[0.99]"
         >
           <MessageCircle aria-hidden="true" weight="regular" className={`h-6 w-6 ${ctaIconClass}`} />
           WhatsApp
         </a>
         <a
           href={clinic.primaryPhone.href}
-          className="group flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-[#0F766E] bg-white px-2 text-sm font-semibold text-[#0F766E] transition duration-200 active:scale-[0.99]"
+          className="group flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-[#14B8A6] bg-white px-2 text-sm font-semibold text-[#14B8A6] transition duration-200 active:scale-[0.99]"
         >
           <Phone aria-hidden="true" weight="regular" className={`h-6 w-6 text-current ${ctaIconClass}`} />
           Call Now
@@ -1142,6 +1239,7 @@ export function ClinicLanding() {
       <Header />
       <main className="pb-20 sm:pb-0">
         <HeroSection />
+        <OffersSection />
         <OutcomesSection />
         <TrustSection />
         <AboutSection />
